@@ -95,8 +95,14 @@ local function toggle()
     status.Text = "Ищу звезду…"
 end
 button.Activated:Connect(toggle)
+panel.Visible = false
 local key = input.InputBegan:Connect(function(i)
-    if i.KeyCode == Enum.KeyCode.F6 and not input:GetFocusedTextBox() then toggle() end
+    if input:GetFocusedTextBox() then return end
+    if i.KeyCode == Enum.KeyCode.RightShift then
+        panel.Visible = not panel.Visible
+    elseif i.KeyCode == Enum.KeyCode.F6 then
+        toggle()
+    end
 end)
 local focus = input.WindowFocusReleased:Connect(function() stop("Игра потеряла фокус") end)
 screen.Destroying:Connect(function()
@@ -105,7 +111,7 @@ screen.Destroying:Connect(function()
     key:Disconnect()
     focus:Disconnect()
 end)
-close.Activated:Connect(function() screen:Destroy() end)
+close.Activated:Connect(function() panel.Visible = false end)
 while screen.Parent do
     task.wait(0.5)
     if running then
