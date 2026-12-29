@@ -104,12 +104,10 @@ local key = input.InputBegan:Connect(function(i)
         toggle()
     end
 end)
-local focus = input.WindowFocusReleased:Connect(function() stop("Игра потеряла фокус") end)
 screen.Destroying:Connect(function()
     running = false
     release()
     key:Disconnect()
-    focus:Disconnect()
 end)
 close.Activated:Connect(function() panel.Visible = false end)
 while screen.Parent do
